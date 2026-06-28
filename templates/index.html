@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Stocktake</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="container">
+    <h1>Inventory Stocktake</h1>
+    <div class="top-buttons">
+    <button onclick="showResults()">Show Results</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="productCode" placeholder="Enter partial product code">
+        <button onclick="searchProduct()">Search</button>
+    </div>
+
+    <div id="productSection"></div>
+
+    <h2>Stocktake Results</h2>
+    
+    <div class="table-container">
+    <table id="resultsTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Code</th>
+                <th>System Amount</th>
+                <th>Physical Amount</th>
+                <th>Variance</th>
+                <th>Size Variances</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in results %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.code }}</td>
+                <td>{{ row.system }}</td>
+                <td>{{ row.physical }}</td>
+                <td>{{ row.variance }}</td>
+                <td>{{ row.size_variances }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
